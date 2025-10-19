@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>글로우업 카페</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="nicknameModal" class="modal">
+    <div class="modal-content">
+      <h2>닉네임 설정</h2>
+      <input type="text" id="nicknameInput" placeholder="닉네임을 입력하세요">
+      <button id="saveNicknameBtn">저장</button>
+    </div>
+  </div>
+
+  <div id="adminModal" class="modal">
+    <div class="modal-content">
+      <h2>관리자 인증</h2>
+      <input type="password" id="adminPassword" placeholder="관리자 비밀번호">
+      <button id="adminLoginBtn">로그인</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="logo">글로우업 카페</div>
+    <nav id="navMenu">
+      </nav>
+    <div class="user-area">
+      <span id="nicknameDisplay"></span>
+      <span id="totalCounter" class="counter-display"></span>
+      <button id="loginButton">로그인</button>
+      <button id="registerButton">회원가입</button>
+      <button id="adminBtn">Admin</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="page active">
+      <h1 id="homeTitle">홈 🏠</h1>
+      <div class="home-controls">
+        <button id="editContentBtn" style="display: none;">콘텐츠 편집</button>
+        <button id="resetContentBtn" style="display: none;" class="reset-btn">콘텐츠 초기화</button>
+        <button id="editMenuBtn" style="display: none;">메뉴 관리</button>
+        <button id="resetMenuBtn" style="display: none;" class="reset-btn">메뉴 초기화</button>
+      </div>
+      <p id="homeContent">글로우업 카페에 오신 걸 환영합니다!</p>
+    </section>
+
+    <section id="board" class="page">
+      <h1>게시판 📝</h1>
+      <div class="board-controls">
+        <button id="resetBoardBtn" style="display: none;" class="reset-btn">게시판 초기화</button>
+      </div>
+      <div class="board">
+        <textarea id="boardInput" placeholder="게시글을 작성하세요"></textarea>
+        <button id="boardPostBtn">등록</button>
+        <ul id="boardList"></ul>
+      </div>
+    </section>
+
+    <section id="review" class="page">
+      <h1>리뷰 📝</h1>
+      <div class="review-controls">
+        <button id="resetReviewBtn" style="display: none;" class="reset-btn">리뷰 초기화</button>
+      </div>
+      <div class="review-form">
+        <select id="reviewRating">
+          <option value="5">★★★★★ (5점)</option>
+          <option value="4">★★★★☆ (4점)</option>
+          <option value="3">★★★☆☆ (3점)</option>
+          <option value="2">★★☆☆☆ (2점)</option>
+          <option value="1">★☆☆☆☆ (1점)</option>
+        </select>
+        <textarea id="reviewText" placeholder="리뷰를 작성하세요"></textarea>
+        
+        <div class="file-attach-area">
+          <label for="reviewImageInput">사진 첨부 (1MB 이하)</label>
+          <input type="file" id="reviewImageInput" accept="image/*">
+          <span id="fileStatus" style="margin-left: 10px; color: #555;">(최대 1개, 1MB)</span>
+        </div>
+        
+        <button id="reviewSubmitBtn">등록</button>
+      </div>
+      <ul id="reviewList"></ul>
+    </section>
+  </main>
+
+  <div id="adminPanel" class="admin-panel hidden">
+    <h3>👑 관리자 메뉴</h3>
+    <button id="changeNicknameBtn">닉네임 변경</button>
+    <button id="adminLogoutBtn" class="logout-btn">관리자 탈퇴</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

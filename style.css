@@ -1,0 +1,379 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Noto Sans KR', sans-serif; 
+}
+
+/* 화이트 테마 기본 색상 */
+body {
+  background: #FFFFFF; /* 순수 화이트 배경 */
+  color: #000000; /* 순수 검정 텍스트 */
+  min-height: 100vh;
+}
+
+/* 헤더 */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #000000; /* 검정 헤더 */
+  color: white;
+  padding: 15px 30px; 
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.logo {
+  font-size: 1.8em; 
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #FFFFFF; /* 흰색 로고 */
+}
+
+nav a {
+  color: #FFFFFF;
+  margin: 0 15px;
+  text-decoration: none;
+  font-size: 1.1em;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #CCCCCC; /* 호버 시 밝은 회색 */
+}
+
+.user-area {
+  display: flex;
+  align-items: center;
+  gap: 10px; 
+}
+
+/* 버튼 기본 스타일 */
+button {
+  padding: 8px 15px;
+  border: 1px solid #000000;
+  background: #000000;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: 700;
+  transition: background 0.3s, color 0.3s;
+}
+button:hover {
+  background: #333333;
+  color: white;
+}
+
+/* 사용자 영역 버튼 스타일 */
+#loginButton, #registerButton {
+  background: #000000; 
+  color: white;
+}
+#loginButton:hover, #registerButton:hover {
+  background: #333333; 
+}
+
+#adminBtn {
+  background: #555555;
+  color: white;
+}
+#adminBtn:hover {
+  background: #777777;
+}
+
+/* 카운터 스타일 */
+.counter-display {
+  font-size: 0.9em;
+  color: #555555;
+}
+
+/* 페이지 영역 */
+main {
+  padding: 20px;
+  max-width: 800px; 
+  margin: 0 auto; 
+  text-align: center; 
+}
+
+.page {
+  display: none;
+  text-align: left; 
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 20px;
+  background: #FFFFFF; /* 섹션 배경 화이트 */
+  border: 1px solid #DDDDDD;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.page h1 {
+    color: #000000; /* 검정 제목 */
+    margin-bottom: 20px;
+    border-bottom: 3px solid #000000; /* 검정 구분선 */
+    padding-bottom: 5px;
+}
+
+.page.active {
+  display: block;
+}
+
+/* 모달 */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+.modal-content {
+  background: #FFFFFF;
+  color: #000000;
+  padding: 25px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content input {
+    background: #F8F8F8;
+    border: 1px solid #AAAAAA;
+    color: black;
+}
+
+.modal-content button {
+  background: #000000;
+  color: white;
+}
+
+
+/* 게시판 */
+.board {
+  max-width: 500px;
+  margin: 0 auto; 
+}
+
+#boardInput {
+  width: 100%;
+  height: 60px;
+  margin-top: 10px;
+  border: 1px solid #AAAAAA;
+  border-radius: 4px;
+  background: #FFFFFF;
+  color: #000000;
+}
+
+#boardPostBtn {
+    background: #000000;
+    color: white;
+    float: right;
+    margin-top: 5px;
+}
+
+/* 게시판/리뷰 컨트롤 영역 */
+.board-controls, .review-controls {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 15px;
+}
+
+#boardList {
+  list-style: none;
+  margin-top: 40px; 
+}
+
+#boardList li {
+  background: #F5F5F5; /* 리스트 아이템 배경 연회색 */
+  color: #000000;
+  margin-top: 10px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #DDDDDD;
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 게시글/리뷰 수정 버튼 */
+.edit-btn {
+  background: #0044CC; /* 파란색 계열로 수정 버튼 구분 */
+  color: white;
+  padding: 5px 10px;
+  font-size: 0.9em;
+  border: none;
+  margin-left: 10px; /* 삭제 버튼과의 간격 */
+}
+
+.edit-btn:hover {
+  background: #003399;
+}
+
+
+.delete-btn {
+  background: #CC0000; /* 삭제 버튼 빨간색 */
+  color: white;
+  padding: 5px 10px;
+  font-size: 0.9em;
+  border: none;
+}
+
+.delete-btn:hover {
+  background: #AA0000;
+}
+
+/* 리뷰 */
+.review-form {
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 auto; 
+}
+
+#reviewRating, #reviewText {
+  border: 1px solid #AAAAAA;
+  border-radius: 4px;
+  padding: 8px;
+  background: #FFFFFF;
+  color: #000000;
+}
+
+#reviewText {
+  height: 60px;
+}
+
+#reviewSubmitBtn {
+  background: #000000; 
+  color: white;
+  font-size: 1.1em;
+  margin-top: 10px;
+}
+
+#reviewList {
+  list-style: none;
+  margin-top: 20px;
+}
+
+#reviewList li {
+  background: #F5F5F5; 
+  color: #000000;
+  margin-top: 10px;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #DDDDDD;
+  box-shadow: 0 1px 5px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+/* 리뷰 리스트 내 버튼들 오른쪽 정렬 */
+#reviewList li button {
+    align-self: flex-end;
+}
+
+
+/* 리뷰 내 사진 */
+#reviewList li img {
+  max-width: 120px; 
+  max-height: 120px;
+  width: auto;
+  height: auto;
+  margin: 10px 0 15px 0;
+  border-radius: 8px;
+  border: 4px solid #000000; /* 검정색 보더로 사진 강조 */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  object-fit: cover;
+}
+
+/* 파일 첨부 UI */
+.file-attach-area {
+  display: flex;
+  flex-direction: column; 
+  align-items: flex-start;
+  padding: 5px 0;
+  width: 100%;
+  font-size: 0.9em;
+  gap: 5px;
+}
+.file-attach-area label {
+    font-weight: bold;
+    color: #000000; /* 검정색 라벨 */
+}
+.file-attach-area input[type="file"] {
+    color: #000000; 
+}
+
+/* 홈 섹션 내 관리자 컨트롤 */
+.home-controls {
+    display: flex;
+    flex-wrap: wrap; 
+    justify-content: center;
+    gap: 10px; 
+    margin-bottom: 20px;
+}
+
+.home-controls button {
+    background: #000000; 
+    color: white;
+}
+
+/* 초기화 버튼 스타일 */
+.reset-btn {
+    background: #555555 !important; /* 검정색보다 연한 회색으로 구분 */
+    color: white !important;
+    border: 1px solid #000000 !important;
+}
+.reset-btn:hover {
+    background: #777777 !important;
+}
+
+
+/* 관리자 패널 (닉네임 변경/탈퇴 버튼이 여기 있음) */
+.admin-panel {
+  position: fixed;
+  bottom: 10px;
+  right: 10px;
+  background: #000000; /* 검정 */
+  color: white;
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  display: flex; 
+  flex-direction: column;
+  align-items: flex-start;
+  z-index: 99;
+}
+
+.admin-panel h3 {
+    margin-bottom: 10px;
+}
+
+.admin-panel button {
+    background: #444444;
+    color: white;
+    margin-top: 8px;
+    border: none;
+    width: 100%; 
+}
+.admin-panel button:hover {
+    background: #666666;
+}
+
+.logout-btn {
+  background: #CC0000 !important; /* 관리자 탈퇴(로그아웃) 버튼은 빨간색 */
+  color: white !important;
+}
+
+.logout-btn:hover {
+  background: #AA0000 !important;
+}
+
+.hidden {
+  display: none;
+}
